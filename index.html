@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pocket My Number - Real Pool Game Phone Input</title>
+    <script src="https://cdn.tailwindcss.com?v=4.1"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body
+    class="bg-gradient-to-br from-gray-900 via-gray-800 to-black min-h-screen font-sans overflow-x-hidden overflow-y-auto">
+    <div class="landscape-hint">
+        <div class="text-center text-white p-6 bg-black/90 rounded-lg backdrop-blur-sm border border-gray-700">
+            <svg class="w-16 h-16 mx-auto mb-4 rotate-phone-icon text-white" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+            <p class="text-lg font-semibold text-white">Please rotate your device</p>
+            <p class="text-sm text-gray-300 mt-2">This game works best in landscape mode</p>
+        </div>
+    </div>
+
+    <div id="mobileBanner"
+        class="mobile-banner fixed bottom-0 left-0 right-0 bg-gray-900/95 border-t border-gray-700 backdrop-blur-sm z-40 px-3 py-2">
+        <div class="flex items-center justify-between max-w-6xl mx-auto">
+            <p class="text-gray-300 text-xs flex-1 text-center">
+                <i class="fas fa-info-circle text-gray-400 mr-1"></i>
+                <strong class="text-white">Tip:</strong> For the best experience, use Pocket My Number on a laptop or
+                wider screen
+            </p>
+            <button id="closeMobileBanner" class="text-gray-400 hover:text-white transition-colors ml-2"
+                aria-label="Close banner">
+                <i class="fas fa-times text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="min-h-screen flex flex-col items-center justify-start py-3 px-2 lg:p-6 game-container">
+        <div class="flex items-center justify-between w-full max-w-6xl mb-3">
+            <div class="flex-1">
+                <h1 class="text-2xl lg:text-3xl font-black text-white tracking-tight">🎱 Pocket My Number</h1>
+                <p class="text-xs lg:text-sm text-gray-300 font-semibold mt-0.5">Sink balls to enter your number</p>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="infoBtn"
+                    class="bg-white hover:bg-gray-200 text-black font-semibold px-3 py-2 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+                <button id="settingsBtn"
+                    class="bg-white hover:bg-gray-200 text-black font-semibold px-3 py-2 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button id="helpBtn"
+                    class="bg-white hover:bg-gray-200 text-black font-semibold px-3 py-2 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-3 lg:gap-6 w-full max-w-6xl items-start">
+            <div class="flex flex-col gap-3 w-full lg:w-64 shrink-0">
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded shadow-xl p-3">
+                    <label class="text-[10px] text-gray-400 uppercase tracking-widest block mb-2 font-bold">Select
+                        Country</label>
+                    <div class="relative">
+                        <button id="countrySelector"
+                            class="w-full bg-white hover:bg-gray-100 text-black font-semibold px-3 py-2.5 rounded shadow-lg transition-all text-sm flex items-center gap-2">
+                            <span class="text-lg">🇿🇼</span>
+                            <span>Zimbabwe</span>
+                            <span class="text-gray-600 text-xs">+263</span>
+                            <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="countryDropdown"
+                            class="hidden absolute top-full left-0 right-0 mt-2 bg-gray-800 border border-gray-700 rounded shadow-xl z-50 max-h-64 overflow-y-auto">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded shadow-xl p-3">
+                    <label class="text-[10px] text-gray-400 uppercase tracking-widest block mb-2 font-bold">Phone
+                        Number</label>
+                    <div id="phoneDisplay"
+                        class="text-xl lg:text-2xl font-mono font-bold text-white tracking-wider min-h-10 flex items-center justify-center bg-black rounded px-2 py-2 border border-gray-700">
+                        +263 77 ___-____
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <button id="undoBtn"
+                        class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-4 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button id="resetBtn"
+                        class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-4 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="submitBtn"
+                        class="bg-white hover:bg-gray-200 text-black font-bold py-3 px-4 rounded shadow-lg transition-all text-base flex items-center justify-center">
+                        <i class="fas fa-check"></i>
+                    </button>
+                </div>
+
+                <div id="messageArea"
+                    class="hidden bg-gray-800 border border-gray-600 text-white p-3 rounded text-center font-semibold text-xs leading-tight">
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded p-3 text-xs text-gray-300 hidden lg:block">
+                    <div class="flex justify-between mb-1">
+                        <span class="font-semibold">Digits entered:</span>
+                        <span id="digitCount" class="text-white font-bold">0/10</span>
+                    </div>
+                    <div class="h-1.5 bg-gray-700 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-white transition-all duration-300" style="width: 0%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-1 flex flex-col items-center relative">
+                <!-- Pool Table Canvas -->
+                <div class="pool-table-border">
+                    <canvas id="poolTable" width="900" height="600"></canvas>
+                </div>
+
+                <div class="power-meter-wrapper">
+                    <div class="power-meter-container">
+                        <div class="text-white text-[10px] font-bold mb-2 text-center uppercase tracking-wider">
+                            Power</div>
+                        <div class="power-meter-track">
+                            <div id="powerMeterFill" class="power-meter-fill"></div>
+                            <div id="powerMeterHandle" class="power-meter-handle"></div>
+                        </div>
+                        <div class="text-white text-[10px] text-center mt-2 font-mono font-bold">
+                            <span id="powerPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="instructionsOverlay" class="instructions-overlay">
+                    <div
+                        class="bg-gradient-to-br from-gray-900 to-black border border-gray-700 rounded-lg p-6 max-w-md shadow-2xl">
+                        <div
+                            class="mobile-notice bg-gray-800/70 border border-gray-600 rounded-lg p-3 mb-4 text-center">
+                            <i class="fas fa-desktop text-white text-xl mb-2"></i>
+                            <p class="text-gray-300 text-xs leading-relaxed">
+                                <strong class="text-white">For the best experience</strong>, we recommend using Pocket
+                                My Number on a wider screen or laptop.
+                            </p>
+                        </div>
+
+                        <h2 class="text-xl font-black text-white mb-4 text-center">🎱 How to Play</h2>
+                        <ol class="text-gray-300 space-y-2 text-sm">
+                            <li class="flex items-start gap-2">
+                                <span class="text-white font-bold shrink-0">1.</span>
+                                <span>Move your mouse to aim the cue stick</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-white font-bold shrink-0">2.</span>
+                                <span>Drag the power meter to set shot strength</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-white font-bold shrink-0">3.</span>
+                                <span>Click on the table to shoot!</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-white font-bold shrink-0">4.</span>
+                                <span>Sink numbered balls into pockets to add digits</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-white font-bold shrink-0">5.</span>
+                                <span>Enter all 10 digits to complete your number!</span>
+                            </li>
+                        </ol>
+                        <button id="startGameBtn"
+                            class="mt-6 w-full bg-white hover:bg-gray-200 text-black font-bold py-3 px-6 rounded shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-play text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal"
+        class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-gradient-to-br from-gray-900 to-black border border-gray-700 rounded-lg p-6 max-w-md w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </h2>
+                <button id="closeSettingsBtn" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded border border-gray-700">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-volume-up text-white text-xl"></i>
+                        <div>
+                            <div class="text-white font-semibold">Sound Effects</div>
+                            <div class="text-gray-400 text-xs">Play sounds for collisions and pockets</div>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="soundToggle" class="sr-only peer" checked>
+                        <div
+                            class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-white">
+                        </div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between p-4 bg-gray-800/50 rounded border border-gray-700">
+                    <div class="flex items-center gap-3">
+                        <i class="fas fa-mobile-screen text-white text-xl"></i>
+                        <div>
+                            <div class="text-white font-semibold">Vibration</div>
+                            <div class="text-gray-400 text-xs">Haptic feedback on mobile devices</div>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="vibrationToggle" class="sr-only peer" checked>
+                        <div
+                            class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-white">
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center text-gray-500 text-xs">
+                Settings are saved automatically
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal"
+        class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-gradient-to-br from-gray-900 to-black border border-gray-700 rounded-lg p-6 max-w-md w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <i class="fas fa-info-circle"></i>
+                    About Pocket My Number
+                </h2>
+                <button id="closeInfoBtn" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="text-center mb-4">
+                    <div class="text-6xl mb-3">🎱</div>
+                    <h3 class="text-2xl font-black text-white mb-2">Pocket My Number</h3>
+                </div>
+
+                <div class="bg-gray-800/50 rounded border border-gray-700 p-4">
+                    <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                        An interactive phone number input experience disguised as a real pool game. Built for a bad UX
+                        competition - intentionally difficult to use but visually appealing.
+                    </p>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Play pool to enter your phone number by sinking numbered balls (0-9) into pockets. Each pocketed
+                        ball adds a digit to your number. It's frustratingly fun!
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/50 rounded border border-gray-700 p-4">
+                    <h4 class="text-white font-bold text-sm mb-2">Features:</h4>
+                    <ul class="text-gray-300 text-xs space-y-1">
+                        <li class="flex items-start gap-2">
+                            <span class="text-white">•</span>
+                            <span>Realistic pool physics with collisions</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-white">•</span>
+                            <span>Multiple country phone formats</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-white">•</span>
+                            <span>Sound effects and haptic feedback</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-white">•</span>
+                            <span>Balls respawn to keep you playing</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="text-center pt-4 border-t border-gray-700">
+                    <p class="text-gray-400 text-xs">
+                        Innovative web solution by
+                        <a href="https://www.nditaku.co.zw" target="_blank" rel="noopener noreferrer"
+                            class="text-white font-semibold hover:underline transition-all">
+                            Takunda Nyan'ara
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
